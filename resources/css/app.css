@@ -1,0 +1,403 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+:root {
+    --waka-ink: #18230f;
+    --waka-olive: #27391c;
+    --waka-moss: #50623a;
+    --waka-gold: #f3c96a;
+    --waka-paper: #f8f4e8;
+    --waka-card: rgba(255, 252, 245, 0.88);
+    --waka-line: rgba(24, 35, 15, 0.12);
+    --waka-danger: #a63d40;
+    --waka-success: #2e7d32;
+    --waka-shadow: 0 24px 60px rgba(24, 35, 15, 0.12);
+}
+
+body.waka-page {
+    min-height: 100vh;
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--waka-ink);
+    background:
+        radial-gradient(circle at top left, rgba(243, 201, 106, 0.28), transparent 28%),
+        radial-gradient(circle at right 20%, rgba(80, 98, 58, 0.2), transparent 24%),
+        linear-gradient(135deg, #f6f0df 0%, #ecf2e3 48%, #f4edd7 100%);
+}
+
+[data-kurikulum-app] {
+    min-height: 100vh;
+}
+
+.waka-shell {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.waka-sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px;
+    color: #f8f4e8;
+    background:
+        linear-gradient(180deg, rgba(24, 35, 15, 0.96), rgba(39, 57, 28, 0.96)),
+        linear-gradient(135deg, rgba(243, 201, 106, 0.12), transparent);
+    border-right: 1px solid rgba(248, 244, 232, 0.12);
+}
+
+.waka-brand__eyebrow,
+.waka-kicker,
+.waka-user-card__label,
+.waka-nav__item small,
+.waka-hero__badge span {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.74rem;
+}
+
+.waka-brand h1 {
+    margin: 8px 0 10px;
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.waka-brand p,
+.waka-nav__item small,
+.waka-user-card span,
+.waka-hero p,
+.waka-panel__header p,
+.waka-empty p,
+.waka-form label span,
+.waka-toolbar label span {
+    color: inherit;
+    opacity: 0.78;
+}
+
+.waka-nav {
+    display: grid;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.waka-nav__item {
+    padding: 14px 16px;
+    border: 1px solid rgba(248, 244, 232, 0.12);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.waka-nav__item.is-active {
+    border-color: rgba(243, 201, 106, 0.55);
+    background: linear-gradient(135deg, rgba(243, 201, 106, 0.18), rgba(243, 201, 106, 0.04));
+    box-shadow: inset 0 0 0 1px rgba(243, 201, 106, 0.12);
+}
+
+.waka-sidebar__foot {
+    display: grid;
+    gap: 12px;
+}
+
+.waka-user-card {
+    display: grid;
+    gap: 4px;
+    padding: 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(248, 244, 232, 0.12);
+}
+
+.waka-main {
+    padding: 30px;
+}
+
+.waka-hero {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: end;
+    padding: 28px;
+    margin-bottom: 22px;
+    border-radius: 28px;
+    background:
+        linear-gradient(145deg, rgba(255, 252, 245, 0.9), rgba(255, 248, 231, 0.86)),
+        linear-gradient(135deg, rgba(243, 201, 106, 0.1), transparent);
+    border: 1px solid var(--waka-line);
+    box-shadow: var(--waka-shadow);
+}
+
+.waka-hero h2 {
+    margin: 8px 0 12px;
+    font-size: clamp(2rem, 3vw, 3.2rem);
+    line-height: 0.95;
+    max-width: 11ch;
+}
+
+.waka-hero__badge {
+    min-width: 180px;
+    padding: 16px 18px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, var(--waka-olive), var(--waka-moss));
+    color: #f8f4e8;
+    box-shadow: 0 16px 32px rgba(39, 57, 28, 0.18);
+}
+
+.waka-hero__badge strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 1.1rem;
+}
+
+.waka-alert,
+.waka-panel {
+    border: 1px solid var(--waka-line);
+    border-radius: 24px;
+    background: var(--waka-card);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--waka-shadow);
+}
+
+.waka-alert {
+    padding: 14px 18px;
+    margin-bottom: 16px;
+}
+
+.waka-alert--error {
+    color: #7f1d1d;
+    border-color: rgba(166, 61, 64, 0.24);
+    background: rgba(255, 242, 242, 0.92);
+}
+
+.waka-alert--success {
+    color: #14532d;
+    border-color: rgba(46, 125, 50, 0.24);
+    background: rgba(240, 253, 244, 0.92);
+}
+
+.waka-grid {
+    display: grid;
+    grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+    gap: 22px;
+}
+
+.waka-panel {
+    padding: 22px;
+}
+
+.waka-panel--wide {
+    min-width: 0;
+}
+
+.waka-panel__header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 18px;
+}
+
+.waka-panel__header h3,
+.waka-empty h3 {
+    margin: 0 0 6px;
+    font-size: 1.35rem;
+}
+
+.waka-form,
+.waka-form--login {
+    display: grid;
+    gap: 14px;
+}
+
+.waka-form label,
+.waka-toolbar label {
+    display: grid;
+    gap: 8px;
+    font-size: 0.95rem;
+}
+
+.waka-form input,
+.waka-form select,
+.waka-toolbar input,
+.waka-toolbar select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid rgba(24, 35, 15, 0.15);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.86);
+    outline: none;
+}
+
+.waka-form input:focus,
+.waka-form select:focus,
+.waka-toolbar input:focus,
+.waka-toolbar select:focus {
+    border-color: rgba(39, 57, 28, 0.36);
+    box-shadow: 0 0 0 4px rgba(80, 98, 58, 0.12);
+}
+
+.waka-form__actions,
+.waka-toolbar__actions,
+.waka-row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.waka-primary-button,
+.waka-secondary-button,
+.waka-ghost-button,
+.waka-danger-button {
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+.waka-primary-button:hover,
+.waka-secondary-button:hover,
+.waka-ghost-button:hover,
+.waka-danger-button:hover {
+    transform: translateY(-1px);
+}
+
+.waka-primary-button {
+    color: #f8f4e8;
+    background: linear-gradient(135deg, var(--waka-olive), var(--waka-moss));
+    box-shadow: 0 14px 28px rgba(39, 57, 28, 0.16);
+}
+
+.waka-secondary-button {
+    color: var(--waka-ink);
+    background: linear-gradient(135deg, rgba(243, 201, 106, 0.9), rgba(243, 201, 106, 0.58));
+}
+
+.waka-ghost-button {
+    color: var(--waka-ink);
+    background: rgba(24, 35, 15, 0.06);
+}
+
+.waka-danger-button {
+    color: white;
+    background: linear-gradient(135deg, #b42318, var(--waka-danger));
+}
+
+.waka-primary-button:disabled,
+.waka-secondary-button:disabled,
+.waka-ghost-button:disabled,
+.waka-danger-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.waka-toolbar {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.5fr) minmax(160px, 0.8fr) auto;
+    gap: 12px;
+    margin-bottom: 18px;
+    align-items: end;
+}
+
+.waka-table-wrap {
+    overflow: auto;
+    border-radius: 20px;
+    border: 1px solid rgba(24, 35, 15, 0.1);
+}
+
+.waka-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+}
+
+.waka-table th,
+.waka-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid rgba(24, 35, 15, 0.08);
+}
+
+.waka-table thead {
+    background: rgba(24, 35, 15, 0.04);
+}
+
+.waka-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.waka-status--active {
+    color: #14532d;
+    background: rgba(187, 247, 208, 0.8);
+}
+
+.waka-status--inactive {
+    color: #7f1d1d;
+    background: rgba(254, 202, 202, 0.8);
+}
+
+.waka-loading,
+.waka-empty {
+    display: grid;
+    place-items: center;
+    min-height: 220px;
+    text-align: center;
+    border-radius: 20px;
+    background: rgba(24, 35, 15, 0.03);
+    border: 1px dashed rgba(24, 35, 15, 0.12);
+}
+
+.waka-inline-error {
+    color: #9f1239;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 1100px) {
+    .waka-shell,
+    .waka-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .waka-sidebar {
+        gap: 24px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(248, 244, 232, 0.12);
+    }
+}
+
+@media (max-width: 720px) {
+    .waka-main,
+    .waka-sidebar {
+        padding: 18px;
+    }
+
+    .waka-hero {
+        padding: 20px;
+        flex-direction: column;
+        align-items: start;
+    }
+
+    .waka-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .waka-panel {
+        padding: 18px;
+    }
+}
